@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сезим ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a0a0a 0%, #2d1b2e 30%, #1a0a1a 70%, #0d0508 100%);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            overflow-x: hidden;
+        }
+
+        /* Светящиеся частицы на фоне */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 105, 135, 0.6);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation-delay: 2s; }
+        .particle:nth-child(3) { left: 30%; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 40%; animation-delay: 1s; }
+        .particle:nth-child(5) { left: 50%; animation-delay: 3s; }
+        .particle:nth-child(6) { left: 60%; animation-delay: 5s; }
+        .particle:nth-child(7) { left: 70%; animation-delay: 2s; }
+        .particle:nth-child(8) { left: 80%; animation-delay: 4s; }
+        .particle:nth-child(9) { left: 90%; animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Область с сердечком и надписью */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .heart-wrapper {
+            margin-bottom: 30px;
+        }
+
+        .heart-svg {
+            width: 200px;
+            height: 200px;
+            filter: drop-shadow(0 0 30px rgba(255, 105, 135, 0.5));
+        }
+
+        .heart-path {
+            fill: none;
+            stroke: #ff6b8a;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: var(--heart-length, 320);
+            stroke-dashoffset: var(--heart-length, 320);
+            animation: drawHeart 2.5s ease-in-out forwards;
+        }
+
+        .heart-fill {
+            fill: #ff6b8a;
+            opacity: 0;
+            animation: fillHeart 1s ease-in 2s forwards;
+        }
+
+        @keyframes drawHeart {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes fillHeart {
+            to { opacity: 1; }
+        }
+
+        .title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(3rem, 10vw, 5rem);
+            font-weight: 600;
+            background: linear-gradient(135deg, #ff6b8a, #ffa8b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out 2s forwards;
+            letter-spacing: 0.05em;
+            text-align: center;
+            width: 100%;
+        }
+
+        .heart-emoji {
+            display: inline-block;
+            opacity: 0;
+            animation: heartPulse 1.5s ease-in-out 3s infinite, fadeIn 0.8s ease-out 2.5s forwards;
+            font-size: 1.2em;
+            vertical-align: middle;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Кнопки */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            max-width: 900px;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .love-btn {
+            padding: 16px 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            border: 2px solid rgba(255, 107, 138, 0.5);
+            background: linear-gradient(135deg, rgba(255, 107, 138, 0.2), rgba(255, 168, 184, 0.1));
+            color: #ffa8b8;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+            min-height: 48px;
+            text-align: center;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .love-btn:nth-child(1) { animation-delay: 3s; }
+        .love-btn:nth-child(2) { animation-delay: 3.2s; }
+        .love-btn:nth-child(3) { animation-delay: 3.4s; }
+        .love-btn:nth-child(4) { animation-delay: 3.6s; }
+
+        .love-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .love-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 138, 0.4);
+            border-color: #ff6b8a;
+            background: linear-gradient(135deg, rgba(255, 107, 138, 0.4), rgba(255, 168, 184, 0.3));
+        }
+
+        .love-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Планшеты — кнопки 2×2 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 16px;
+                justify-content: center;
+            }
+
+            .hero {
+                display: flex;
+                flex-direction: column;
+                align-items: center;   /* центр по горизонтали */
+                justify-content: center;
+                text-align: center;
+                width: 100%;
+}
+
+
+            .heart-svg {
+                width: 160px;
+                height: 160px;
+            }
+
+            .title {
+                font-size: clamp(2.2rem, 10vw, 3.5rem);
+            }
+
+            .buttons {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+                padding: 0 10px;
+                max-width: 100%;
+            }
+
+            .love-btn {
+                padding: 14px 12px;
+                font-size: 1rem;
+                min-height: 52px;
+            }
+
+            .modal-content {
+                margin: 16px;
+                padding: 24px 20px;
+                max-height: 85vh;
+                overflow-y: auto;
+            }
+
+            #modal-body {
+                font-size: 1.1rem;
+            }
+
+            .modal-close {
+                padding: 12px;
+                top: 10px;
+                right: 10px;
+                min-width: 44px;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        /* Маленькие телефоны — кнопки в один столбец */
+        @media (max-width: 480px) {
+            .heart-svg {
+                width: 130px;
+                height: 130px;
+            }
+
+            .title {
+                font-size: clamp(2rem, 11vw, 2.8rem);
+            }
+
+            .buttons {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .love-btn {
+                padding: 16px 20px;
+                font-size: 1.05rem;
+            }
+        }
+
+        /* Очень узкие экраны */
+        @media (max-width: 360px) {
+            .container {
+                padding: 16px 12px;
+            }
+
+            .heart-svg {
+                width: 110px;
+                height: 110px;
+            }
+
+            .title {
+                font-size: 1.8rem;
+            }
+
+            .love-btn {
+                font-size: 0.95rem;
+                padding: 14px 16px;
+            }
+
+            .modal-content {
+                padding: 20px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles">
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+    </div>
+
+    <div class="container">
+        <div class="hero">
+            <div class="heart-wrapper">
+                <svg class="heart-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff6b8a"/>
+                            <stop offset="100%" style="stop-color:#ffa8b8"/>
+                        </linearGradient>
+                    </defs>
+                    <path class="heart-fill" d="M50 88 C20 60, 0 40, 0 25 C0 10, 12 0, 25 0 C35 0, 42 5, 50 15 C58 5, 65 0, 75 0 C88 0, 100 10, 100 25 C100 40, 80 60, 50 88Z" fill="url(#heartGradient)"/>
+                    <path class="heart-path" d="M50 88 C20 60, 0 40, 0 25 C0 10, 12 0, 25 0 C35 0, 42 5, 50 15 C58 5, 65 0, 75 0 C88 0, 100 10, 100 25 C100 40, 80 60, 50 88Z" stroke="url(#heartGradient)"/>
+                </svg>
+                <script>
+                    (function(){
+                        var p = document.querySelector('.heart-path');
+                        if(p) p.style.setProperty('--heart-length', p.getTotalLength());
+                    })();
+                </script>
+            </div>
+            <h1 class="title">Сезим</h1>
+        </div>
+
+        <div class="buttons">
+            <button class="love-btn">Почему я тебя люблю</button>
+            <button class="love-btn">Наши воспоминания</button>
+            <button class="love-btn">Ты особенная</button>
+            <button class="love-btn">Моё обещание</button>
+        </div>
+    </div>
+
+    <!-- Модальные окна с контентом для кнопок -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #2d1b2e, #1a0a1a);
+            padding: 40px;
+            border-radius: 24px;
+            max-width: 500px;
+            width: 100%;
+            border: 1px solid rgba(255, 107, 138, 0.3);
+            position: relative;
+            animation: modalSlide 0.5s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 2rem;
+            color: #ffa8b8;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .modal-close:hover {
+            transform: scale(1.2);
+        }
+
+        #modal-body {
+            color: #ffe4ec;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+    </style>
+
+    <script>
+        const modalContents = {
+            0: `
+                <h3 style="color: #ffa8b8; margin-bottom: 20px; font-family: 'Playfair Display', serif;">Почему я тебя люблю 💕</h3>
+                <p>Потому что ты делаешь каждый мой день особенным. Твоя улыбка — как солнце. Твой смех — самая красивая музыка. Ты вдохновляешь меня быть лучше. Я люблю тебя за твою доброту, нежность и за то, что ты просто есть в моей жизни.</p>
+            `,
+            1: `
+                <h3 style="color: #ffa8b8; margin-bottom: 20px; font-family: 'Playfair Display', serif;">Наши воспоминания 🌸</h3>
+                <p>Каждый момент с тобой — это сокровище. Наши разговоры до поздней ночи, совместные мечты, смех и даже тишина — всё это я храню в сердце. И надеюсь, мы создадим ещё много прекрасных воспоминаний вместе.</p>
+            `,
+            2: `
+                <h3 style="color: #ffa8b8; margin-bottom: 20px; font-family: 'Playfair Display', serif;">Ты особенная ✨</h3>
+                <p>В мире нет никого похожего на тебя. Ты уникальна — твоя душа, твои мысли, твоя улыбка. Ты заслуживаешь всего самого лучшего, и я постараюсь дать тебе это каждый день.</p>
+            `,
+            3: `
+                <h3 style="color: #ffa8b8; margin-bottom: 20px; font-family: 'Playfair Display', serif;">Моё обещание 💝</h3>
+                <p>Обещаю быть рядом. В радости и в грусти. Поддержать, когда трудно. Радоваться твоим успехам. И всегда напоминать тебе, как ты важна для меня. Я люблю тебя, Сезим.</p>
+            `
+        };
+
+        document.querySelectorAll('.love-btn').forEach((btn, i) => {
+            btn.addEventListener('click', () => {
+                document.getElementById('modal-body').innerHTML = modalContents[i];
+                document.getElementById('modal').classList.add('active');
+            });
+        });
+
+        document.querySelector('.modal-close').addEventListener('click', () => {
+            document.getElementById('modal').classList.remove('active');
+        });
+
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') {
+                document.getElementById('modal').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
